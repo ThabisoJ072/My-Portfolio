@@ -3,7 +3,7 @@
 import type { IconName } from "../components/icons";
 
 export const site = {
-  url: "https://example.com/", // TODO: replace with the real address once the site is deployed
+  url: "https://thabiso-bosetsi.onrender.com/", // fallback only; the real address is SITE_URL in render.yaml
   name: "Thabiso Bosetsi",
   title: "Thabiso Bosetsi | Backend Developer (C#, ASP.NET Core)",
   description:

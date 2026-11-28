@@ -26,14 +26,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/satoshi-900.woff2") format("woff2");
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   /* Neutrals */
   --ink: #18181b;
@@ -264,12 +256,6 @@ button {
   background: rgb(255 255 255 / 0.85);
 }
 
-.btn--icon {
-  width: 2.75rem;
-  min-height: 2.75rem;
-  padding: 0;
-}
-
 /* Small frosted pill (tags, chips, facts). */
 .chip {
   display: inline-flex;
@@ -283,18 +269,6 @@ button {
   color: var(--ink);
   font-size: 0.875rem;
   line-height: 1.4;
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-}
-
-/* Larger frosted card. */
-.glass-card {
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  background:
-    linear-gradient(135deg, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0) 42%),
-    var(--glass-fill);
-  box-shadow: var(--glass-shadow);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
 }

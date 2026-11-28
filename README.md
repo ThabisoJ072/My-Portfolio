@@ -40,7 +40,13 @@ Add `?intro` to the address to replay the intro screen.
 2. Run `npm run images`.
 3. In `src/data/content.ts`, give the project `image: "/images/smart-campus-landing"` and an `imageAlt`.
 
-## Before deploying
+## Deploying on Render
 
-Replace `https://example.com` with the real address in `astro.config.mjs`,
-`src/data/content.ts` and `public/robots.txt`.
+The site is a static site described in `render.yaml`.
+
+1. In Render, choose **New > Blueprint** and connect this GitHub repository.
+2. Click **Apply**. Render runs `npm ci && npm run build` and serves `dist/`.
+3. Every push to `main` redeploys the site automatically.
+
+If Render gives the site a different address, or you add your own domain,
+update `SITE_URL` in `render.yaml` (and in the service's Environment tab).
