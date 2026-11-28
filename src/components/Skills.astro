@@ -1,6 +1,7 @@
 ---
-// Skills grouped by area (label + chips), with the C# "about me" code card
-// under the intro text.
+// Skills grouped by area (label + chips) and the "about me" code card. On
+// phones the card comes after the skills list; on wide screens it sits under
+// the intro text, beside the list.
 import Icon from "./Icon.astro";
 import CodeCard from "./CodeCard.astro";
 import { skills } from "../data/content";
@@ -8,10 +9,13 @@ import { skills } from "../data/content";
 
 <section id="skills" class="skills">
   <div class="wrap skills__layout">
-    <div class="skills__intro">
-      <p class="eyebrow" data-reveal>{skills.eyebrow}</p>
-      <h2 class="title" data-reveal style="--reveal-delay: 60ms">{skills.title}</h2>
-      <p class="lead" data-reveal style="--reveal-delay: 120ms">{skills.description}</p>
+    <div class="skills__side">
+      <div class="skills__intro">
+        <p class="eyebrow" data-reveal>{skills.eyebrow}</p>
+        <h2 class="title" data-reveal style="--reveal-delay: 60ms">{skills.title}</h2>
+        <p class="lead" data-reveal style="--reveal-delay: 120ms">{skills.description}</p>
+      </div>
+
       <div class="skills__code" data-reveal="zoom" style="--reveal-delay: 180ms">
         <CodeCard data={skills.codeCard} />
       </div>
@@ -50,9 +54,16 @@ import { skills } from "../data/content";
     gap: 1rem;
   }
 
+  /* Phones: the side wrapper steps aside so the code card can move below
+     the skills list. Wide screens: intro and card stay together on the left. */
+  .skills__side {
+    display: contents;
+  }
+
   .skills__code {
-    max-width: 100%;
-    margin-top: 1.5rem;
+    order: 1;
+    min-width: 0;
+    max-width: 34rem;
   }
 
   .skills__groups {
@@ -108,9 +119,12 @@ import { skills } from "../data/content";
       align-items: start;
     }
 
-    .skills__intro {
+    .skills__side {
       position: sticky;
       top: 7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
     }
   }
 </style>

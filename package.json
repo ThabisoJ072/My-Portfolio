@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal portfolio of Thabiso Bosetsi, backend developer.",
+  "description": "Personal portfolio of Thabiso Bosetsi, software developer.",
   "engines": {
     "node": ">=22.12.0"
   },

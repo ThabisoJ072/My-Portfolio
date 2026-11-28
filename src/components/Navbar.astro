@@ -15,7 +15,6 @@ import { nav, site } from "../data/content";
     </nav>
 
     <div class="nav__end">
-      <a href={nav.cta.href} class="btn btn--dark nav__cta">{nav.cta.label}</a>
       <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="nav-panel" data-nav-toggle>
         <span class="sr-only" data-nav-toggle-label>Open menu</span>
         <Icon name="list" class="nav__toggle-open" />
@@ -28,7 +27,6 @@ import { nav, site } from "../data/content";
     <nav aria-label="Main (mobile)">
       {nav.links.map((link) => <a href={link.href} class="nav__panel-link">{link.label}</a>)}
     </nav>
-    <a href={nav.cta.href} class="btn btn--dark nav__panel-cta">{nav.cta.label}</a>
   </div>
 </header>
 
@@ -39,10 +37,6 @@ import { nav, site } from "../data/content";
   const toggleLabel = document.querySelector<HTMLElement>("[data-nav-toggle-label]");
 
   if (header && toggle && panel) {
-    const onScroll = () => header.classList.toggle("is-floating", window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-
     const setOpen = (open: boolean) => {
       panel.hidden = !open;
       header.classList.toggle("is-open", open);
@@ -65,33 +59,19 @@ import { nav, site } from "../data/content";
 </script>
 
 <style>
+  /* Always a floating frosted pill (pure CSS, so it is in place on the first
+     paint), sitting above everything, including the intro photo's lanyard. */
   .nav {
     position: fixed;
-    top: 0;
+    top: 0.75rem;
     right: 0;
     left: 0;
     z-index: 1000;
-    width: 100%;
-    margin-inline: auto;
-    border: 1px solid transparent;
-    transition:
-      top 400ms var(--ease-out),
-      width 400ms var(--ease-out),
-      border-radius 400ms var(--ease-out),
-      background-color 300ms ease,
-      box-shadow 300ms ease;
-  }
-
-  /* After scrolling: a floating frosted pill. */
-  /* On phones the bar is always the frosted pill (set in CSS, so it is already
-     in place on the first paint and never changes shape while loading). */
-  .nav.is-floating,
-  .nav.is-open {
-    top: 0.75rem;
     width: min(calc(100% - 1.5rem), 72rem);
-    border-color: var(--glass-border);
+    margin-inline: auto;
+    border: 1px solid var(--glass-border);
     border-radius: 1.75rem;
-    background: rgb(255 255 255 / 0.62);
+    background: rgb(255 255 255 / 0.8);
     box-shadow: var(--glass-shadow);
     -webkit-backdrop-filter: var(--glass-blur);
     backdrop-filter: var(--glass-blur);
@@ -102,30 +82,7 @@ import { nav, site } from "../data/content";
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 1.1rem var(--page-x);
-    transition: padding 400ms var(--ease-out);
-  }
-
-  .nav.is-floating .nav__bar,
-  .nav.is-open .nav__bar {
     padding: 0.55rem 0.6rem 0.55rem clamp(1rem, 3vw, 1.75rem);
-  }
-
-  @media (max-width: 47.99rem) {
-    .nav {
-      top: 0.75rem;
-      width: calc(100% - 1.5rem);
-      border-color: var(--glass-border);
-      border-radius: 1.75rem;
-      background: rgb(255 255 255 / 0.62);
-      box-shadow: var(--glass-shadow);
-      -webkit-backdrop-filter: var(--glass-blur);
-      backdrop-filter: var(--glass-blur);
-    }
-
-    .nav .nav__bar {
-      padding: 0.55rem 0.6rem 0.55rem 1rem;
-    }
   }
 
   .nav__logo {
@@ -161,13 +118,6 @@ import { nav, site } from "../data/content";
     display: flex;
     align-items: center;
     gap: 0.5rem;
-  }
-
-  .nav__cta {
-    display: none;
-    min-height: 2.75rem;
-    padding: 0.6rem 1.25rem;
-    font-size: 0.9375rem;
   }
 
   .nav__toggle {
@@ -216,23 +166,18 @@ import { nav, site } from "../data/content";
     text-decoration: none;
   }
 
-  .nav__panel-cta {
-    margin-top: 0.75rem;
-  }
-
-  @media (min-width: 40rem) {
-    .nav__cta {
-      display: inline-flex;
-    }
-  }
-
   @media (min-width: 64rem) {
     .nav__links {
       display: flex;
     }
 
-    .nav__toggle {
+    .nav__end {
       display: none;
+    }
+
+    /* Without the menu button the links end the bar, so pad both sides evenly. */
+    .nav__bar {
+      padding-right: clamp(1rem, 3vw, 1.75rem);
     }
   }
 
