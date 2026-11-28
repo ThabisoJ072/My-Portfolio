@@ -1,0 +1,15 @@
+# Thabiso Bosetsi, Backend Developer
+
+Personal portfolio of Thabiso Bosetsi, a backend-focused software developer and computer science intern based in South Africa. Builds secure, scalable APIs with C#, ASP.NET Core and PostgreSQL.
+
+## Structure
+
+- Projects: UniSync (university attendance management system, featured), Tshwane Bus Ticket Purchase System, Smart Campus System (in progress)
+- Experience: Backend Developer (Work Placement), ICEP, ICT Department, July 2026 – December 2026
+- Skills: C#, ASP.NET Core, REST APIs, microservices, Clean Architecture, CQRS (MediatR), PostgreSQL, SQL, React, functional testing
+
+## Links
+
+- GitHub: https://github.com/ThabisoJ072
+- Sitemap: /sitemap-index.xml
+- Language: English

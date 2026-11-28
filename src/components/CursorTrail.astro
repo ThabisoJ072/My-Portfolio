@@ -1,0 +1,163 @@
+---
+// Why: a decorative floral trail that follows the mouse pointer.
+// It only runs for a fine pointer (mouse/trackpad) and when the visitor has not
+// asked for reduced motion, so touch devices and motion-sensitive users never see it.
+// Colours come from the tokens in src/styles/global.css.
+---
+
+<div class="floral-trail" data-floral-trail aria-hidden="true"></div>
+
+<template data-floral-trail-flower>
+  <svg viewBox="0 0 24 24" width="26" height="26" focusable="false">
+    <g class="floral-trail__petals">
+      <ellipse cx="12" cy="6.2" rx="3.4" ry="5" />
+      <ellipse cx="12" cy="6.2" rx="3.4" ry="5" transform="rotate(72 12 12)" />
+      <ellipse cx="12" cy="6.2" rx="3.4" ry="5" transform="rotate(144 12 12)" />
+      <ellipse cx="12" cy="6.2" rx="3.4" ry="5" transform="rotate(216 12 12)" />
+      <ellipse cx="12" cy="6.2" rx="3.4" ry="5" transform="rotate(288 12 12)" />
+    </g>
+    <circle class="floral-trail__centre" cx="12" cy="12" r="2.6" />
+  </svg>
+</template>
+
+<script>
+  const MIN_DISTANCE = 22; // px the pointer must travel before the next flower
+  const MAX_FLOWERS = 24; // cap on flowers alive at once
+  const LIFETIME = 1400; // ms, matches the CSS animation
+  const TONES = ["floral-trail__flower--baby", "floral-trail__flower--light", "floral-trail__flower--hot"];
+
+  const query = window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)");
+  let lastX = -1000;
+  let lastY = -1000;
+  let tone = 0;
+  let pending: PointerEvent | null = null;
+
+  function spawn(event: PointerEvent) {
+    const layer = document.querySelector<HTMLElement>("[data-floral-trail]");
+    const template = document.querySelector<HTMLTemplateElement>("[data-floral-trail-flower]");
+    if (!layer || !template) return;
+    if (layer.childElementCount >= MAX_FLOWERS) layer.firstElementChild?.remove();
+
+    const flower = document.createElement("span");
+    flower.className = `floral-trail__flower ${TONES[tone]}`;
+    tone = (tone + 1) % TONES.length;
+    const size = 0.8 + Math.random() * 0.5;
+    const drift = (Math.random() - 0.5) * 40;
+    const spin = (Math.random() < 0.5 ? -1 : 1) * (90 + Math.random() * 120);
+    flower.style.setProperty("--x", `${event.clientX}px`);
+    flower.style.setProperty("--y", `${event.clientY}px`);
+    flower.style.setProperty("--size", size.toFixed(2));
+    flower.style.setProperty("--drift", `${drift.toFixed(1)}px`);
+    flower.style.setProperty("--spin", `${spin.toFixed(0)}deg`);
+    flower.appendChild(template.content.cloneNode(true));
+    layer.appendChild(flower);
+    window.setTimeout(() => flower.remove(), LIFETIME + 50);
+  }
+
+  function onPointerMove(event: PointerEvent) {
+    if (event.pointerType !== "mouse") return;
+    const dx = event.clientX - lastX;
+    const dy = event.clientY - lastY;
+    if (dx * dx + dy * dy < MIN_DISTANCE * MIN_DISTANCE) return;
+    lastX = event.clientX;
+    lastY = event.clientY;
+    // Why: batch DOM work to one flower per frame so fast mouse moves stay smooth.
+    if (!pending) {
+      requestAnimationFrame(() => {
+        if (pending) spawn(pending);
+        pending = null;
+      });
+    }
+    pending = event;
+  }
+
+  function sync() {
+    if (query.matches) {
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+    } else {
+      window.removeEventListener("pointermove", onPointerMove);
+      document.querySelector("[data-floral-trail]")?.replaceChildren();
+    }
+  }
+
+  query.addEventListener("change", sync);
+  sync();
+</script>
+
+<style is:global>
+  .floral-trail {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .floral-trail__flower {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 26px;
+    height: 26px;
+    margin: -13px 0 0 -13px;
+    animation: floral-trail-fall 1400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform, opacity;
+  }
+
+  .floral-trail__flower svg {
+    display: block;
+    overflow: visible;
+  }
+
+  /* A thin light outline keeps petals visible over pink surfaces. */
+  .floral-trail__petals {
+    stroke: var(--paper);
+    stroke-width: 0.8;
+  }
+
+  /* Three pinks: baby pink, light pink and hot pink. */
+  .floral-trail__flower--baby .floral-trail__petals {
+    fill: var(--pink-baby);
+  }
+
+  /* Light pink would vanish on white, so it gets a thin hot-pink outline. */
+  .floral-trail__flower--light .floral-trail__petals {
+    fill: var(--pink-soft);
+    stroke: var(--pink-hot);
+    stroke-width: 0.7;
+  }
+
+  .floral-trail__flower--hot .floral-trail__petals {
+    fill: var(--pink-hot);
+  }
+
+  .floral-trail__centre {
+    fill: var(--pink-hot);
+  }
+
+  .floral-trail__flower--hot .floral-trail__centre {
+    fill: var(--paper);
+  }
+
+  @keyframes floral-trail-fall {
+    0% {
+      opacity: 0;
+      transform: translate(var(--x), var(--y)) scale(calc(var(--size) * 0.3)) rotate(0deg);
+    }
+    15% {
+      opacity: 0.95;
+      transform: translate(var(--x), var(--y)) scale(var(--size)) rotate(calc(var(--spin) * 0.15));
+    }
+    100% {
+      opacity: 0;
+      transform: translate(calc(var(--x) + var(--drift)), calc(var(--y) + 46px)) scale(calc(var(--size) * 0.6)) rotate(var(--spin));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .floral-trail {
+      display: none;
+    }
+  }
+</style>

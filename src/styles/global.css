@@ -1,0 +1,444 @@
+/* Site-wide styles: font, colour and spacing tokens, base elements, text
+   styles, buttons, the reveal-on-scroll animation and smooth scrolling.
+   Component-specific styles live inside each component. */
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi-700.woff2") format("woff2");
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Neutrals */
+  --ink: #18181b;
+  --ink-muted: #52525b;
+  --line: #e4e4e7;
+  --paper: #ffffff;
+  --paper-soft: #fafafa;
+  --paper-muted: #f4f4f5;
+
+  /* Pinks: text pink passes WCAG AA on white; hot pink is for decoration only. */
+  --pink-blush: #fdf2f6;
+  --pink-soft: #fde4ec;
+  --pink-baby: #f4b6c8;
+  --pink-deep: #e7849f;
+  --pink-hot: #ff4f9a;
+  --pink-text: #b4235e;
+
+  --font: "Satoshi", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+  --radius-full: 9999px;
+
+  --shadow-soft: 0 1px 2px rgb(24 24 27 / 0.04), 0 12px 32px -16px rgb(24 24 27 / 0.14);
+  --shadow-strong: 0 24px 64px -28px rgb(24 24 27 / 0.28);
+
+  /* Frosted glass used by the navbar, outline buttons, cards and chips. */
+  --glass-fill: rgb(255 255 255 / 0.55);
+  --glass-border: rgb(255 255 255 / 0.75);
+  --glass-blur: blur(22px) saturate(180%);
+  --glass-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 -1px 0 rgb(255 255 255 / 0.25),
+    0 1px 2px rgb(24 24 27 / 0.04),
+    0 12px 32px -14px rgb(24 24 27 / 0.16);
+
+  --page-x: clamp(1.5rem, 5vw, 5rem);
+  --header-h: 5.5rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Elements waiting to slide in from the side must never widen the page. */
+main,
+footer {
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  /* A faint grey wash so the frosted glass has something to blur. */
+  background:
+    radial-gradient(40rem 30rem at 90% 6%, rgb(228 228 231 / 0.55), transparent 70%),
+    radial-gradient(36rem 28rem at 2% 45%, rgb(244 244 245 / 0.9), transparent 70%),
+    var(--paper);
+  background-attachment: fixed;
+}
+
+img,
+svg,
+picture {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+ul,
+ol {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pink-text);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 5000;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.wrap {
+  width: 100%;
+  padding-inline: var(--page-x);
+}
+
+/* Text styles */
+.eyebrow {
+  color: var(--pink-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.lead {
+  color: var(--ink-muted);
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+  line-height: 1.625;
+}
+
+.h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 200ms var(--ease-out), background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+/* Dark button with a glossy top edge. */
+.btn--dark {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    inset 0 -1px 0 rgb(0 0 0 / 0.25),
+    0 8px 20px -8px rgb(24 24 27 / 0.45);
+}
+
+.btn--dark:hover {
+  background: #27272a;
+}
+
+/* Clear glass button. */
+.btn--glass {
+  border-color: var(--glass-border);
+  background: var(--glass-fill);
+  color: var(--ink);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.btn--glass:hover {
+  background: rgb(255 255 255 / 0.85);
+}
+
+.btn--icon {
+  width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+}
+
+/* Small frosted pill (tags, chips, facts). */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  background: var(--glass-fill);
+  box-shadow: var(--glass-shadow);
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+/* Larger frosted card. */
+.glass-card {
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0) 42%),
+    var(--glass-fill);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+/* Reveal on scroll: only hidden once JavaScript has started, so the page is
+   fully readable without it. */
+/* Entrances. data-reveal picks the style: (default) rise with a soft blur,
+   "left" / "right" slide in with a slight tilt, "zoom" grows in, "pop" springs
+   up (used for list items), "rise" comes up from further away. */
+.js [data-reveal] {
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(28px);
+  transition:
+    opacity 800ms var(--ease-out),
+    transform 900ms var(--ease-out),
+    filter 800ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal="left"] {
+  transform: translateX(-56px) rotate(-1.5deg);
+}
+
+.js [data-reveal="right"] {
+  transform: translateX(56px) rotate(1.5deg);
+}
+
+.js [data-reveal="zoom"] {
+  transform: scale(0.86) rotate(-2deg);
+}
+
+.js [data-reveal="rise"] {
+  transform: translateY(80px) scale(0.96);
+}
+
+.js [data-reveal="pop"] {
+  filter: none;
+  transform: translateY(18px) scale(0.85);
+  transition:
+    opacity 500ms var(--ease-out),
+    transform 650ms var(--ease-spring);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+/* Titles split into words (by the script in Base.astro): each word slides up
+   from behind its own mask. */
+.js [data-reveal][data-split] {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  margin-bottom: -0.12em;
+  padding-bottom: 0.12em;
+  vertical-align: bottom;
+}
+
+.split-word > span {
+  display: inline-block;
+  transform: translateY(110%) rotate(6deg);
+  transform-origin: left bottom;
+  transition: transform 900ms var(--ease-out);
+  transition-delay: calc(var(--reveal-delay, 0ms) + var(--i, 0) * 70ms);
+}
+
+.is-visible .split-word > span {
+  transform: none;
+}
+
+/* Eyebrows draw a short pink line in front of themselves. */
+.eyebrow[data-reveal] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.eyebrow[data-reveal]::before {
+  width: 1.75rem;
+  height: 1.5px;
+  background: currentColor;
+  content: "";
+  transform-origin: left center;
+  transition: transform 700ms var(--ease-out);
+  transition-delay: calc(var(--reveal-delay, 0ms) + 250ms);
+}
+
+.js .eyebrow[data-reveal]:not(.is-visible)::before {
+  transform: scaleX(0);
+}
+
+/* Thin pink line along the top that fills as you scroll down the page. */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--pink-baby), var(--pink-hot), var(--pink-text));
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* Smooth scrolling (Lenis). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-word > span,
+  .eyebrow[data-reveal]::before {
+    transform: none !important;
+    transition: none;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+
+  .btn {
+    transition: none;
+  }
+}

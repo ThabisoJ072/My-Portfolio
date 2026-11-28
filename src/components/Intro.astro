@@ -1,0 +1,396 @@
+---
+// The first screen of the page: "Hi, I'm Thabiso Bosetsi. Welcome to my
+// portfolio", with a soft blush glow behind it. The name slides up line by line
+// from behind a mask, and the photo drops from above on a thread and swings to
+// rest. Scrolling down leads into About me.
+// Content: `intro` in src/data/content.ts.
+import Icon from "./Icon.astro";
+import Picture from "./Picture.astro";
+import { intro as copy } from "../data/content";
+---
+
+<section class="intro" aria-labelledby="intro-name">
+  <div class="intro__aurora" aria-hidden="true">
+    <span class="intro__glow intro__glow--a"></span>
+    <span class="intro__glow intro__glow--b"></span>
+    <span class="intro__glow intro__glow--c"></span>
+  </div>
+
+  <div class="wrap intro__frame">
+    <div class="intro__centre">
+      <div class="intro__hello">
+        <p class="intro__greeting"><span class="intro__line"><span class="intro__word" style="--d: 120ms">{copy.greeting}</span></span></p>
+        <h1 class="intro__name" id="intro-name" aria-label={`${copy.firstName} ${copy.lastName}, ${copy.role}`}>
+          <span class="intro__line" aria-hidden="true"><span class="intro__word" style="--d: 200ms">{copy.firstName}</span></span>
+          <span class="intro__line" aria-hidden="true"><span class="intro__word intro__word--outline" style="--d: 380ms">{copy.lastName}<span class="intro__dot">.</span></span></span>
+        </h1>
+        <p class="intro__welcome intro__fade" style="--d: 620ms">{copy.welcome}</p>
+      </div>
+
+      <div class="intro__swing" aria-hidden="true">
+        <div class="intro__drop">
+          <span class="intro__string"></span>
+          <span class="intro__ring"></span>
+          <div class="intro__photo">
+            <Picture
+              src={copy.photo}
+              alt=""
+              widths={[480, 640]}
+              width={709}
+              height={709}
+              sizes="(min-width: 48rem) 26rem, 90vw"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="intro__bottom">
+      <div class="intro__role intro__fade" style="--d: 700ms">
+        <span>{copy.role}</span>
+        <span class="intro__meta">{copy.place}</span>
+      </div>
+      <a href="#about" class="intro__scroll intro__fade" style="--d: 900ms">
+        {copy.scrollLabel}
+        <span class="intro__scroll-icon"><Icon name="arrow-down" /></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro {
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+  }
+
+  /* Three large, very soft blush glows drifting slowly. */
+  .intro__aurora {
+    position: absolute;
+    inset: -20%;
+    filter: blur(110px);
+    /* Fade the glow out before the section ends, so it melts into About me. */
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 82%);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 82%);
+    opacity: 0;
+    animation: intro-fade-in 1200ms ease-out forwards;
+    pointer-events: none;
+  }
+
+  .intro__glow {
+    position: absolute;
+    border-radius: 50%;
+    mix-blend-mode: multiply;
+  }
+
+  .intro__glow--a {
+    top: 30%;
+    left: 45%;
+    width: 46vmax;
+    height: 46vmax;
+    background: var(--pink-soft);
+    opacity: 0.9;
+    animation: intro-drift-a 6s ease-in-out infinite alternate;
+  }
+
+  .intro__glow--b {
+    top: 50%;
+    left: 15%;
+    width: 38vmax;
+    height: 38vmax;
+    background: var(--pink-blush);
+    animation: intro-drift-b 7s ease-in-out infinite alternate;
+  }
+
+  .intro__glow--c {
+    top: 10%;
+    left: 65%;
+    width: 30vmax;
+    height: 30vmax;
+    background: var(--pink-baby);
+    opacity: 0.25;
+    animation: intro-drift-c 8s ease-in-out infinite alternate;
+  }
+
+  .intro__frame {
+    position: relative;
+    display: grid;
+    min-height: 100vh;
+    min-height: 100svh;
+    grid-template-rows: 1fr auto;
+    gap: 2rem;
+    padding-top: calc(var(--header-h) + 1rem);
+    padding-bottom: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  /* Scrolling away: the words float up and fade, the photo sinks and shrinks.
+     --intro-p (0 to 1) is set by the scroll script in Base.astro. */
+  .intro__hello {
+    translate: 0 calc(var(--intro-p, 0) * -14vh);
+    opacity: calc(1 - var(--intro-p, 0) * 1.4);
+  }
+
+  .intro__swing {
+    translate: 0 calc(var(--intro-p, 0) * 16vh);
+    scale: calc(1 - var(--intro-p, 0) * 0.18);
+  }
+
+  .intro__bottom {
+    opacity: calc(1 - var(--intro-p, 0) * 2.2);
+  }
+
+  .intro__centre {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(2.25rem, 6vw, 2.5rem);
+  }
+
+  .intro__hello {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.5rem, 1.5vw, 1rem);
+  }
+
+  .intro__greeting {
+    margin: 0;
+    color: var(--pink-text);
+    font-size: clamp(1.4rem, 1rem + 2vw, 2.6rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .intro__name {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(3.4rem, 1.5rem + 9vw, 10rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+  }
+
+  .intro__welcome {
+    margin: 0.5rem 0 0;
+    color: var(--ink-muted);
+    font-size: clamp(1.6rem, 1rem + 2.4vw, 3rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+
+  /* Each line is a mask; the word slides up from behind it. */
+  .intro__line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+  }
+
+  .intro__word {
+    display: inline-block;
+    transform: translateY(105%);
+    animation: intro-rise 1000ms var(--ease-out) var(--d, 0ms) forwards;
+  }
+
+  .intro__word--outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--ink);
+  }
+
+  .intro__dot {
+    color: var(--pink-hot);
+    -webkit-text-stroke: 0;
+  }
+
+  /* The photo hangs on a thread from above the screen. The outer element swings
+     like a pendulum around the top of the thread; the inner one drops in. */
+  .intro__swing {
+    --thread: 120vh;
+    position: relative;
+    flex-shrink: 0;
+    transform-origin: 50% calc(var(--thread) * -1);
+    animation: intro-swing 2400ms ease-in-out 1050ms both;
+  }
+
+  .intro__drop {
+    position: relative;
+    transform: translateY(-130vh);
+    animation: intro-drop 1500ms linear 300ms forwards;
+  }
+
+  .intro__string {
+    position: absolute;
+    bottom: calc(100% - 2px);
+    left: 50%;
+    width: 1.5px;
+    height: var(--thread);
+    background: linear-gradient(to bottom, rgb(24 24 27 / 0), rgb(24 24 27 / 0.25) 55%, var(--pink-deep));
+    transform: translateX(-50%);
+  }
+
+  .intro__ring {
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    z-index: 1;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--pink-deep);
+    border-radius: 50%;
+    background: #ffffff;
+    transform: translateX(-50%);
+  }
+
+  /* White rim and baby-pink ring, like the About me portrait. */
+  .intro__photo {
+    width: min(26rem, 100%, 48svh);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 8px solid var(--paper);
+    border-radius: 50%;
+    background: var(--paper-muted);
+    box-shadow: 0 0 0 2px var(--pink-baby), var(--shadow-strong);
+  }
+
+  .intro__photo :global(picture) {
+    display: block;
+    height: 100%;
+  }
+
+  .intro__photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transform: scale(1.12);
+    animation: intro-settle 1800ms var(--ease-out) 900ms forwards;
+  }
+
+  .intro__bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .intro__role {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+    font-weight: 500;
+  }
+
+  .intro__meta {
+    color: var(--ink-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .intro__scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .intro__scroll-icon {
+    display: inline-grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border: 1px solid rgb(24 24 27 / 0.14);
+    border-radius: var(--radius-full);
+    background: rgb(255 255 255 / 0.7);
+    font-size: 1.1rem;
+    transition: background-color 200ms ease, border-color 200ms ease;
+  }
+
+  .intro__scroll-icon :global(svg) {
+    animation: intro-nudge 1800ms ease-in-out 1600ms infinite;
+  }
+
+  .intro__scroll:hover .intro__scroll-icon {
+    border-color: rgb(24 24 27 / 0.3);
+    background: #ffffff;
+  }
+
+  .intro__fade {
+    opacity: 0;
+    animation: intro-fade-up 900ms var(--ease-out) var(--d, 0ms) forwards;
+  }
+
+  @media (min-width: 48rem) {
+    .intro__centre {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .intro__photo {
+      width: min(26rem, 34vw, 60svh);
+    }
+  }
+
+  @keyframes intro-rise { to { transform: translateY(0); } }
+  @keyframes intro-fade-in { to { opacity: 1; } }
+  @keyframes intro-fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes intro-nudge { 50% { transform: translateY(4px); } }
+  /* Free fall: it speeds up like gravity, the thread snaps taut (a small
+     stretch past the rest point), then it bounces back up and settles. */
+  @keyframes intro-drop {
+    0% { transform: translateY(-130vh) rotate(-4deg); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+    42% { transform: translateY(14px) rotate(0deg) scaleY(1.04); animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1); }
+    58% { transform: translateY(-34px) scaleY(1); animation-timing-function: cubic-bezier(0.55, 0, 0.7, 0.4); }
+    72% { transform: translateY(6px); animation-timing-function: ease-out; }
+    84% { transform: translateY(-8px); animation-timing-function: ease-in-out; }
+    100% { transform: translateY(0); }
+  }
+  @keyframes intro-swing {
+    0% { transform: rotate(0deg); }
+    18% { transform: rotate(2.6deg); }
+    40% { transform: rotate(-1.8deg); }
+    62% { transform: rotate(1.1deg); }
+    82% { transform: rotate(-0.5deg); }
+    100% { transform: rotate(0deg); }
+  }
+  @keyframes intro-settle { to { transform: scale(1); } }
+  @keyframes intro-drift-a { to { transform: translate(-12vmax, 6vmax) scale(1.1); } }
+  @keyframes intro-drift-b { to { transform: translate(10vmax, -8vmax) scale(0.9); } }
+  @keyframes intro-drift-c { to { transform: translate(-6vmax, 10vmax) scale(1.15); } }
+
+  /* Reduced motion: everything is simply in place. */
+  @media (prefers-reduced-motion: reduce) {
+    .intro *,
+    .intro :global(svg) {
+      animation: none !important;
+    }
+
+    .intro__aurora,
+    .intro__fade {
+      opacity: 1;
+    }
+
+    .intro__word,
+    .intro__drop,
+    .intro__photo :global(img) {
+      transform: none;
+    }
+  }
+</style>

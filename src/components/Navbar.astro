@@ -1,0 +1,226 @@
+---
+// Top navigation. Transparent at the top of the page; once you scroll it
+// becomes a floating frosted-glass pill. On small screens the links move into
+// a glass drop-down panel opened by the menu button (Esc or a link closes it).
+import Icon from "./Icon.astro";
+import { nav, site } from "../data/content";
+---
+
+<header class="nav" data-nav>
+  <div class="nav__bar">
+    <a href="#top" class="nav__logo" aria-label={`${site.name}, back to top`}>{site.name}</a>
+
+    <nav class="nav__links" aria-label="Main">
+      {nav.links.map((link) => <a href={link.href} class="nav__link">{link.label}</a>)}
+    </nav>
+
+    <div class="nav__end">
+      <a href={nav.cta.href} class="btn btn--dark nav__cta">{nav.cta.label}</a>
+      <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="nav-panel" data-nav-toggle>
+        <span class="sr-only" data-nav-toggle-label>Open menu</span>
+        <Icon name="list" class="nav__toggle-open" />
+        <Icon name="x" class="nav__toggle-close" />
+      </button>
+    </div>
+  </div>
+
+  <div class="nav__panel" id="nav-panel" data-nav-panel hidden>
+    <nav aria-label="Main (mobile)">
+      {nav.links.map((link) => <a href={link.href} class="nav__panel-link">{link.label}</a>)}
+    </nav>
+    <a href={nav.cta.href} class="btn btn--dark nav__panel-cta">{nav.cta.label}</a>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-nav]");
+  const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
+  const panel = document.querySelector<HTMLElement>("[data-nav-panel]");
+  const toggleLabel = document.querySelector<HTMLElement>("[data-nav-toggle-label]");
+
+  if (header && toggle && panel) {
+    const onScroll = () => header.classList.toggle("is-floating", window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const setOpen = (open: boolean) => {
+      panel.hidden = !open;
+      header.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      if (toggleLabel) toggleLabel.textContent = open ? "Close menu" : "Open menu";
+    };
+
+    toggle.addEventListener("click", () => setOpen(panel.hidden));
+    panel.addEventListener("click", (event) => {
+      if ((event.target as HTMLElement).closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !panel.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.matchMedia("(min-width: 64rem)").addEventListener("change", () => setOpen(false));
+  }
+</script>
+
+<style>
+  .nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 1000;
+    width: 100%;
+    margin-inline: auto;
+    border: 1px solid transparent;
+    transition:
+      top 400ms var(--ease-out),
+      width 400ms var(--ease-out),
+      border-radius 400ms var(--ease-out),
+      background-color 300ms ease,
+      box-shadow 300ms ease;
+  }
+
+  /* After scrolling: a floating frosted pill. */
+  .nav.is-floating,
+  .nav.is-open {
+    top: 0.75rem;
+    width: min(calc(100% - 1.5rem), 72rem);
+    border-color: var(--glass-border);
+    border-radius: 1.75rem;
+    background: rgb(255 255 255 / 0.62);
+    box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+
+  .nav__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem var(--page-x);
+    transition: padding 400ms var(--ease-out);
+  }
+
+  .nav.is-floating .nav__bar,
+  .nav.is-open .nav__bar {
+    padding: 0.55rem 0.6rem 0.55rem clamp(1rem, 3vw, 1.75rem);
+  }
+
+  .nav__logo {
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .nav__links {
+    display: none;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 2rem);
+  }
+
+  .nav__link {
+    color: var(--ink);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    opacity: 0.72;
+    text-decoration: none;
+    transition: opacity 200ms ease;
+  }
+
+  .nav__link:hover {
+    opacity: 1;
+  }
+
+  .nav__end {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .nav__cta {
+    display: none;
+    min-height: 2.75rem;
+    padding: 0.6rem 1.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .nav__toggle {
+    display: inline-grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--ink);
+    font-size: 1.6rem;
+    cursor: pointer;
+  }
+
+  .nav__toggle :global(.nav__toggle-close),
+  .nav.is-open .nav__toggle :global(.nav__toggle-open) {
+    display: none;
+  }
+
+  .nav.is-open .nav__toggle :global(.nav__toggle-close) {
+    display: block;
+  }
+
+  .nav__panel {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.25rem 1.25rem 1.25rem;
+  }
+
+  .nav__panel[hidden] {
+    display: none;
+  }
+
+  .nav__panel nav {
+    display: grid;
+  }
+
+  .nav__panel-link {
+    padding: 0.8rem 0.25rem;
+    border-bottom: 1px solid rgb(24 24 27 / 0.08);
+    color: var(--ink);
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .nav__panel-cta {
+    margin-top: 0.75rem;
+  }
+
+  @media (min-width: 40rem) {
+    .nav__cta {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .nav__links {
+      display: flex;
+    }
+
+    .nav__toggle {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav,
+    .nav__bar {
+      transition: none;
+    }
+  }
+</style>

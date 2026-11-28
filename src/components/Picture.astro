@@ -1,0 +1,37 @@
+---
+// Responsive image from the files made by `npm run images`: for a base path
+// such as /images/unisync-landing it serves AVIF and WebP at several widths
+// (name@480.webp ...) plus the full-size file (name.webp).
+interface Props {
+  src: string;
+  alt: string;
+  /** Widths that exist as name@{width}.{ext}. */
+  widths: number[];
+  /** Width and height of the full-size file. */
+  width: number;
+  height: number;
+  sizes: string;
+  loading?: "eager" | "lazy";
+  fetchpriority?: "high" | "auto";
+  class?: string;
+}
+
+const { src, alt, widths, width, height, sizes, loading = "lazy", fetchpriority, class: className } = Astro.props;
+const srcset = (ext: string) =>
+  [...widths.filter((w) => w < width).map((w) => `${src}@${w}.${ext} ${w}w`), `${src}.${ext} ${width}w`].join(", ");
+---
+
+<picture class={className}>
+  <source type="image/avif" srcset={srcset("avif")} sizes={sizes} />
+  <img
+    src={`${src}.webp`}
+    srcset={srcset("webp")}
+    sizes={sizes}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={loading}
+    fetchpriority={fetchpriority}
+    decoding="async"
+  />
+</picture>

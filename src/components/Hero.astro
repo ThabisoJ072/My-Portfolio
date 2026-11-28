@@ -1,0 +1,226 @@
+---
+// "About me" section: role, short bio, two
+// actions, quick facts as glass pills, and a rectangular portrait with a white rim
+// and a thin baby-pink ring (photo on the left, text on the right).
+import Icon from "./Icon.astro";
+import Picture from "./Picture.astro";
+import { hero } from "../data/content";
+---
+
+<section id="about" class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__media" data-reveal="zoom" style="--reveal-delay: 120ms">
+    <figure class="hero__photo" data-parallax="0.06">
+      <Picture
+        src={hero.photo}
+        alt={hero.photoAlt}
+        widths={[480, 640, 1080]}
+        width={1266}
+        height={1354}
+        sizes="(min-width: 48rem) 40rem, 100vw"
+      />
+    </figure>
+    <svg data-parallax="-0.04" class="hero__heart hero__heart--big" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+    <svg data-parallax="-0.08" class="hero__heart hero__heart--small" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+    </div>
+
+    <div class="hero__copy">
+      <h2 class="eyebrow" data-reveal>{hero.eyebrow}</h2>
+      <p class="hero__role" data-reveal style="--reveal-delay: 60ms">{hero.role}</p>
+      <p class="lead hero__bio" data-reveal style="--reveal-delay: 180ms">{hero.description}</p>
+      <div class="hero__actions" data-reveal style="--reveal-delay: 240ms">
+        <a href={hero.primary.href} class="btn btn--dark">
+          <Icon name={hero.primary.icon} />
+          {hero.primary.label}
+        </a>
+        <a href={hero.secondary.href} class="btn btn--glass" target="_blank" rel="noopener noreferrer">
+          <Icon name={hero.secondary.icon} />
+          {hero.secondary.label}
+        </a>
+      </div>
+      <ul class="hero__facts" data-stagger style="--reveal-delay: 300ms">
+        {hero.facts.map((fact) => (
+          <li class="chip hero__fact">
+            <Icon name={fact.icon} class="hero__fact-icon" />
+            {fact.text}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-top: calc(var(--header-h) + clamp(1.5rem, 4vw, 3rem));
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .hero__grid {
+    display: grid;
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .hero__copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  /* Deep pink keeps 6.3:1 contrast on white. */
+  .hero__role {
+    color: var(--pink-text);
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .hero__bio {
+    max-width: 36rem;
+  }
+
+  .hero__actions {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .hero__actions .btn {
+    min-height: 3.25rem;
+    padding-inline: 1.75rem;
+    font-size: 1.0625rem;
+  }
+
+  .hero__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero__fact {
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .hero__fact :global(.hero__fact-icon) {
+    color: var(--pink-text);
+    font-size: 1.1rem;
+  }
+
+  .hero__media {
+    position: relative;
+    justify-self: center;
+    width: 100%;
+    max-width: 30rem;
+  }
+
+  /* Two small hearts tucked over the photo's top-right corner. */
+  .hero__heart {
+    position: absolute;
+    z-index: 1;
+    fill: currentColor;
+    filter: drop-shadow(0 6px 14px rgb(180 35 94 / 0.25));
+    animation: hero-heart-float 4s ease-in-out infinite;
+  }
+
+  .hero__heart--big {
+    top: -1.1rem;
+    right: -0.6rem;
+    width: clamp(2.5rem, 5vw, 3.25rem);
+    color: var(--pink-hot);
+    rotate: 12deg;
+  }
+
+  .hero__heart--small {
+    top: 2.4rem;
+    right: -0.9rem;
+    width: clamp(1.4rem, 3vw, 1.9rem);
+    color: var(--pink-baby);
+    rotate: -10deg;
+    animation-delay: -2s;
+  }
+
+  :global(.js) .hero__heart {
+    scale: 0;
+    transition: scale 700ms cubic-bezier(0.34, 1.56, 0.64, 1) 650ms;
+  }
+
+  :global(.js) .hero__heart--small {
+    transition-delay: 850ms;
+  }
+
+  :global(.js) .hero__media.is-visible .hero__heart {
+    scale: 1;
+  }
+
+  @keyframes hero-heart-float {
+    50% { transform: translateY(-6px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__heart,
+    :global(.js) .hero__heart {
+      scale: 1;
+      animation: none;
+    }
+  }
+
+  .hero__photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 8px solid var(--paper);
+    border-radius: var(--radius-xl);
+    background: var(--paper-muted);
+    box-shadow:
+      0 0 0 2px var(--pink-baby),
+      var(--shadow-strong);
+  }
+
+  .hero__photo :global(picture) {
+    display: block;
+    height: 100%;
+  }
+
+  .hero__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Keep her in frame when the sides are cropped. */
+    object-position: 68% 50%;
+  }
+
+  @media (max-width: 39.99rem) {
+    .hero__actions .btn {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    }
+
+    .hero__media {
+      justify-self: start;
+    }
+
+    .hero__heart--big {
+      right: -1rem;
+    }
+
+    .hero__heart--small {
+      top: 2.1rem;
+      right: -1.9rem;
+    }
+  }
+</style>

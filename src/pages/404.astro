@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Page not found | Thabiso Bosetsi" noindex>
+  <section class="wrap not-found">
+    <p class="eyebrow">404</p>
+    <h1 class="title">This page doesn't exist</h1>
+    <p class="lead">The link may be old or mistyped.</p>
+    <a href="/" class="btn btn--dark">Back to the portfolio</a>
+  </section>
+</Base>
+
+<style>
+  .not-found {
+    display: flex;
+    min-height: 70vh;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1rem;
+    padding-top: var(--header-h);
+  }
+</style>

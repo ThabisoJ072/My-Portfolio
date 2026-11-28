@@ -1,0 +1,267 @@
+---
+// Experience as a vertical timeline that grows with the CV: a heading on top,
+// then one entry per role (newest first) followed by education. Each entry
+// sits on a pink line that fills in as you scroll (see the scroll script in
+// Base.astro). On wide screens the dates sit to the left of the line; on
+// phones the line runs down the left edge and the dates move into the cards.
+import Icon from "./Icon.astro";
+import { experience } from "../data/content";
+
+const entries = [
+  ...experience.roles.map((role) => ({
+    kind: "work" as const,
+    title: role.role,
+    organisation: role.organisation,
+    period: role.period,
+    summary: role.summary,
+    milestones: role.milestones,
+  })),
+  ...experience.education.map((entry) => ({
+    kind: "education" as const,
+    title: entry.title,
+    organisation: entry.organisation,
+    period: undefined,
+    summary: undefined,
+    milestones: [],
+  })),
+];
+---
+
+<section id="experience" class="experience">
+  <div class="wrap">
+    <header class="experience__head">
+      <p class="eyebrow" data-reveal>{experience.eyebrow}</p>
+      <h2 class="title" data-reveal style="--reveal-delay: 60ms">{experience.title}</h2>
+      <p class="lead experience__intro" data-reveal style="--reveal-delay: 120ms">{experience.description}</p>
+    </header>
+
+    <ol class="timeline" data-scroll-fill>
+      {entries.map((entry) => (
+        <li class={`timeline__entry timeline__entry--${entry.kind}`}>
+          <p class="timeline__date" data-reveal="left">
+            {entry.period ?? "Education"}
+          </p>
+
+          <span class="timeline__marker" data-reveal="pop" aria-hidden="true">
+            <Icon name={entry.kind === "work" ? "code" : "graduation-cap"} />
+          </span>
+
+          <article class="timeline__card" data-reveal="right">
+            <p class="timeline__date timeline__date--inline">{entry.period ?? "Education"}</p>
+            <h3 class="h3">{entry.title}</h3>
+            <p class="timeline__org">{entry.organisation}</p>
+            {entry.summary && <p class="muted timeline__summary">{entry.summary}</p>}
+
+            {entry.milestones.length > 0 && (
+              <ol class="timeline__steps" data-stagger style="--reveal-delay: 250ms">
+                {entry.milestones.map((step) => (
+                  <li class="timeline__step">
+                    <span class="timeline__step-when">{step.period}</span>
+                    <span class="muted">{step.text}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </article>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .experience {
+    padding-block: clamp(4rem, 7vw, 6.5rem);
+  }
+
+  .experience__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .experience__intro {
+    max-width: 38rem;
+  }
+
+  /* --- Timeline ---------------------------------------------------------
+     Columns: [date] [rail] [card]. The rail is a faint line with a pink fill
+     whose length follows --fill (0 to 1), set while scrolling. */
+  .timeline {
+    --rail: 2.75rem;
+    --date: 0rem;
+    position: relative;
+    display: grid;
+    gap: clamp(1.75rem, 4vw, 2.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .timeline::before,
+  .timeline::after {
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: calc(var(--date) + var(--rail) / 2 - 1px);
+    width: 2px;
+    border-radius: 2px;
+    content: "";
+  }
+
+  .timeline::before {
+    background: var(--pink-soft);
+  }
+
+  .timeline::after {
+    background: linear-gradient(to bottom, var(--pink-hot), var(--pink-text));
+    transform: scaleY(var(--fill, 1));
+    transform-origin: top;
+  }
+
+  .timeline__entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    column-gap: clamp(1rem, 3vw, 1.75rem);
+    align-items: start;
+  }
+
+  /* On phones the date lives inside the card. */
+  .timeline__date {
+    display: none;
+    margin: 0;
+    color: var(--pink-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .timeline__date--inline {
+    display: block;
+  }
+
+  .timeline__marker {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: var(--rail);
+    height: var(--rail);
+    place-items: center;
+    border: 4px solid var(--paper);
+    border-radius: 50%;
+    background: var(--pink-hot);
+    box-shadow: 0 0 0 1.5px var(--pink-baby), 0 8px 20px -8px rgb(180 35 94 / 0.5);
+    color: #ffffff;
+    font-size: 1.1rem;
+  }
+
+  .timeline__entry--education .timeline__marker {
+    background: var(--paper);
+    color: var(--pink-text);
+  }
+
+  .timeline__card {
+    display: grid;
+    gap: 0.4rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    border: 1px solid rgb(244 182 200 / 0.55);
+    border-radius: var(--radius-lg);
+    background: rgb(255 255 255 / 0.75);
+    box-shadow: 0 18px 40px -26px rgb(180 35 94 / 0.35);
+    transition: transform 300ms var(--ease-out), box-shadow 300ms ease;
+  }
+
+  .timeline__card:hover {
+    box-shadow: 0 24px 48px -24px rgb(180 35 94 / 0.45);
+    transform: translateY(-3px);
+  }
+
+  .timeline__org {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .timeline__summary {
+    margin: 0.35rem 0 0;
+    max-width: 44rem;
+  }
+
+  /* Milestones inside a role: a small dotted mini-timeline. */
+  .timeline__steps {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0.9rem 0 0;
+    padding: 1rem 0 0;
+    border-top: 1px dashed rgb(244 182 200 / 0.9);
+    list-style: none;
+  }
+
+  .timeline__step {
+    position: relative;
+    display: grid;
+    gap: 0.15rem;
+    padding-left: 1.25rem;
+  }
+
+  .timeline__step::before {
+    position: absolute;
+    top: 0.5rem;
+    left: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--pink-baby);
+    content: "";
+  }
+
+  .timeline__step-when {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  @media (min-width: 48rem) {
+    .timeline__step {
+      grid-template-columns: 9rem minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+  }
+
+  /* Wide screens: dates move out to the left of the line. */
+  @media (min-width: 64rem) {
+    .timeline {
+      --date: 11rem;
+    }
+
+    .timeline__entry {
+      grid-template-columns: var(--date) var(--rail) minmax(0, 1fr);
+      column-gap: 0;
+    }
+
+    .timeline__date {
+      display: block;
+      padding: 0.85rem 1.5rem 0 0;
+      text-align: right;
+    }
+
+    .timeline__date--inline {
+      display: none;
+    }
+
+    .timeline__card {
+      margin-left: 1.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .timeline__card {
+      transition: none;
+    }
+
+    .timeline::after {
+      transform: none;
+    }
+  }
+</style>

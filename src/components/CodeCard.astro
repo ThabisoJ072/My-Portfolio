@@ -1,0 +1,160 @@
+---
+// Why: a dark glass "editor window" that describes the person as a small C#
+// object initialiser. Decorative summary of facts shown elsewhere on the page,
+// so it is aria-hidden. Values are coloured by type (strings and lists,
+// keywords, numbers). Data: skills.codeCard in src/data/content.ts.
+
+export type CodeField = { key: string; value: string };
+export type CodeCardData = { fileName?: string; variable?: string; className?: string; fields: CodeField[] };
+
+interface Props {
+  data: CodeCardData;
+  class?: string;
+}
+
+const { data, class: className } = Astro.props as Props;
+const keyWidth = Math.max(...data.fields.map((field) => field.key.length));
+
+const valueKind = (value: string) => {
+  if (value.startsWith('"') || value.startsWith("[")) return "str";
+  if (["true", "false", "null"].includes(value)) return "kw";
+  if (/^\d/.test(value)) return "num";
+  return "plain";
+};
+
+// Each line is built as tokens so spacing is exact inside <pre>.
+type Token = { text: string; kind?: string };
+const lines: Token[][] = [
+  [
+    { text: "var", kind: "kw" }, { text: " " }, { text: data.variable ?? "me" }, { text: " " },
+    { text: "=", kind: "pn" }, { text: " " }, { text: "new", kind: "kw" }, { text: " " },
+    { text: data.className ?? "Developer", kind: "type" },
+  ],
+  [{ text: "{", kind: "pn" }],
+  ...data.fields.map((field): Token[] => [
+    { text: "    " },
+    { text: field.key, kind: "prop" },
+    { text: " ".repeat(keyWidth - field.key.length + 1) },
+    { text: "=", kind: "pn" },
+    { text: " " },
+    { text: field.value, kind: valueKind(field.value) },
+    { text: ",", kind: "pn" },
+  ]),
+  [{ text: "};", kind: "pn" }],
+];
+---
+
+<div class:list={["code-card", className]} aria-hidden="true">
+  <div class="code-card__bar">
+    <span class="code-card__dots"><i></i><i></i><i></i></span>
+    {data.fileName && <span class="code-card__file">{data.fileName}</span>}
+  </div>
+  <pre class="code-card__body"><code>{lines.map((line, index) => (
+    <span class="code-card__line">{line.map((token) => (token.kind ? <span class={`c-${token.kind}`}>{token.text}</span> : token.text))}{index === lines.length - 1 && <span class="code-card__caret"></span>}</span>
+  ))}</code></pre>
+</div>
+
+<style>
+  .code-card {
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 1rem;
+    background: rgb(24 24 27 / 0.9);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      0 24px 50px -18px rgb(24 24 27 / 0.5);
+    transform: rotate(-2deg);
+    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .code-card:hover {
+    transform: rotate(0deg) translateY(-4px);
+  }
+
+  .code-card__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .code-card__dots {
+    display: inline-flex;
+    gap: 0.35rem;
+  }
+
+  .code-card__dots i {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.18);
+  }
+
+  .code-card__dots i:first-child {
+    background: var(--pink-hot);
+  }
+
+  .code-card__file {
+    color: rgb(255 255 255 / 0.55);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  .code-card__body {
+    margin: 0;
+    overflow-x: auto;
+    padding: 1rem 1.25rem 1.15rem;
+    color: rgb(255 255 255 / 0.88);
+    font-family: var(--font-mono);
+    font-size: clamp(0.7rem, 0.62rem + 0.3vw, 0.85rem);
+    line-height: 1.7;
+  }
+
+  .code-card__line {
+    display: block;
+    white-space: pre;
+  }
+
+  .c-kw { color: #f4b6c8; }
+  .c-type { color: #ffffff; font-weight: 600; }
+  .c-prop { color: rgb(255 255 255 / 0.92); }
+  .c-str { color: #ff8fbf; }
+  .c-num { color: #fde4ec; }
+  .c-plain { color: rgb(255 255 255 / 0.88); }
+  .c-pn { color: rgb(255 255 255 / 0.45); }
+
+  .code-card__caret {
+    display: inline-block;
+    width: 0.5em;
+    height: 1.05em;
+    margin-left: 0.3em;
+    vertical-align: -0.18em;
+    background: var(--pink-hot);
+    animation: code-card-blink 1.1s steps(1) infinite;
+  }
+
+  @keyframes code-card-blink {
+    50% { opacity: 0; }
+  }
+
+  /* On phones the card sits straight so it stays inside the screen. */
+  @media (max-width: 47.99rem) {
+    .code-card,
+    .code-card:hover {
+      transform: none;
+    }
+
+    .code-card__body {
+      padding-inline: 1rem;
+      font-size: 0.66rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .code-card { transition: none; }
+    .code-card__caret { animation: none; }
+  }
+</style>

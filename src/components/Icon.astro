@@ -1,0 +1,27 @@
+---
+// Inline SVG icon. Decorative by default (aria-hidden); pass `label` when the
+// icon is the only content of a control.
+import { icons, type IconName } from "./icons";
+
+interface Props {
+  name: IconName;
+  label?: string;
+  class?: string;
+}
+
+const { name, label, class: className } = Astro.props;
+---
+
+<svg
+  class:list={["icon", className]}
+  viewBox="0 0 1024 1024"
+  width="1em"
+  height="1em"
+  fill="currentColor"
+  focusable="false"
+  aria-hidden={label ? undefined : "true"}
+  role={label ? "img" : undefined}
+  aria-label={label}
+>
+  <path transform="translate(0 960) scale(1 -1)" d={icons[name]} />
+</svg>

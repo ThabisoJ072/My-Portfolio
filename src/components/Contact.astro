@@ -1,0 +1,147 @@
+---
+// Contact section plus a slim footer bar. The background is a pink gradient,
+// deep at the bottom and fading into the page at the top, with cartoon
+// coding drawings on either side of the text.
+import Icon from "./Icon.astro";
+import { contact } from "../data/content";
+
+const external = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
+---
+
+<footer class="footer">
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="contact__inner">
+        <p class="eyebrow" data-reveal>{contact.eyebrow}</p>
+        <h2 class="title" data-reveal style="--reveal-delay: 60ms">{contact.title}</h2>
+        <p class="lead contact__text" data-reveal style="--reveal-delay: 120ms">{contact.description}</p>
+        <div class="contact__actions" data-stagger style="--reveal-delay: 180ms">
+          {contact.actions.map((action, index) => (
+            <a href={action.href} {...external(action.href)} class:list={["btn", index === 0 ? "btn--dark" : "btn--glass"]}>
+              {action.icon && <Icon name={action.icon} />}
+              {action.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer__bar">
+    <div class="wrap footer__row">
+      <span>{contact.copyright}</span>
+      <nav aria-label="Footer" class="footer__nav">
+        {contact.footerLinks.map((link) => (
+          <a href={link.href} {...external(link.href)} class="footer__link">{link.label}</a>
+        ))}
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+      0deg,
+      var(--pink-deep) 0%,
+      var(--pink-baby) 30%,
+      var(--pink-soft) 58%,
+      rgb(253 242 246 / 0.6) 82%,
+      transparent 100%
+    );
+  }
+
+  .contact {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    padding-top: clamp(5rem, 10vw, 8rem);
+    padding-bottom: clamp(4rem, 8vw, 6.5rem);
+  }
+
+  .contact__inner {
+    position: relative;
+    display: flex;
+    max-width: 40rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  /* Text sits on stronger pink here, so it uses near-black for contrast. */
+  .contact__text {
+    color: var(--ink);
+  }
+
+  .contact__actions {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .contact__actions .btn {
+    min-height: 3.25rem;
+    padding-inline: 1.75rem;
+    font-size: 1.0625rem;
+  }
+
+  .footer__bar {
+    position: relative;
+    z-index: 1;
+    padding-block: 1.5rem;
+    border-top: 1px solid rgb(24 24 27 / 0.14);
+    font-size: 0.9375rem;
+  }
+
+  .footer__row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .footer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .footer__link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 200ms ease;
+  }
+
+  .footer__link:hover,
+  .footer__link:focus-visible {
+    text-decoration-color: currentColor;
+  }
+
+  @media (max-width: 39.99rem) {
+    .contact__actions .btn {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .footer__row {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+</style>
