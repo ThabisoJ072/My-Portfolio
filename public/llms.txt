@@ -4,7 +4,7 @@ Personal portfolio of Thabiso Bosetsi, a backend-focused software developer and 
 
 ## Structure
 
-- Projects: UniSync (university attendance management system, featured), Tshwane Bus Ticket Purchase System, Smart Campus System (in progress)
+- Projects: UniSync (university attendance management system, featured), Tshwane Bus Ticket Purchase System, Smart Campus System (in progress), Motsekha Construction (company website)
 - Experience: Backend Developer (Work Placement), ICEP, ICT Department, July 2026 – December 2026
 - Skills: C#, ASP.NET Core, REST APIs, microservices, Clean Architecture, CQRS (MediatR), PostgreSQL, SQL, React, functional testing
 

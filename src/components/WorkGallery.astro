@@ -34,7 +34,7 @@ const items = projects.items;
               <svg class="gallery__bar-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
             </div>
             {item.image ? (
-              <Picture src={item.image} alt={item.imageAlt ?? ""} widths={[480, 640, 1080]} width={1341} height={610} sizes="(min-width: 48rem) 34rem, 72vw" />
+              <Picture style={item.imagePosition ? `--img-pos: ${item.imagePosition}` : undefined} src={item.image} alt={item.imageAlt ?? ""} widths={[480, 640, 1080]} width={item.imageWidth ?? 1341} height={item.imageHeight ?? 610} sizes="(min-width: 64rem) 40rem, (min-width: 48rem) 34rem, 72vw" />
             ) : (
               <div class="gallery__soon">
                 <span class="gallery__soon-badge"><Icon name="image" class="gallery__soon-icon" /></span>
@@ -184,6 +184,13 @@ const items = projects.items;
     scrollbar-width: none;
   }
 
+  /* Desktop: bigger screenshots. Phones keep the size above. */
+  @media (min-width: 64rem) {
+    .gallery__track {
+      --slide-width: min(72vw, 40rem);
+    }
+  }
+
   .gallery__track::-webkit-scrollbar {
     display: none;
   }
@@ -278,7 +285,7 @@ const items = projects.items;
     height: auto;
     aspect-ratio: 1341 / 610;
     object-fit: cover;
-    object-position: top;
+    object-position: var(--img-pos, top);
   }
 
   .gallery__soon {

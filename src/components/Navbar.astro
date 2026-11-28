@@ -1,6 +1,6 @@
 ---
 // Top navigation. Transparent at the top of the page; once you scroll it
-// becomes a floating frosted-glass pill. On small screens the links move into
+// becomes a floating frosted-glass pill (always the pill on phones). On small screens the links move into
 // a glass drop-down panel opened by the menu button (Esc or a link closes it).
 import Icon from "./Icon.astro";
 import { nav, site } from "../data/content";
@@ -83,6 +83,8 @@ import { nav, site } from "../data/content";
   }
 
   /* After scrolling: a floating frosted pill. */
+  /* On phones the bar is always the frosted pill (set in CSS, so it is already
+     in place on the first paint and never changes shape while loading). */
   .nav.is-floating,
   .nav.is-open {
     top: 0.75rem;
@@ -107,6 +109,23 @@ import { nav, site } from "../data/content";
   .nav.is-floating .nav__bar,
   .nav.is-open .nav__bar {
     padding: 0.55rem 0.6rem 0.55rem clamp(1rem, 3vw, 1.75rem);
+  }
+
+  @media (max-width: 47.99rem) {
+    .nav {
+      top: 0.75rem;
+      width: calc(100% - 1.5rem);
+      border-color: var(--glass-border);
+      border-radius: 1.75rem;
+      background: rgb(255 255 255 / 0.62);
+      box-shadow: var(--glass-shadow);
+      -webkit-backdrop-filter: var(--glass-blur);
+      backdrop-filter: var(--glass-blur);
+    }
+
+    .nav .nav__bar {
+      padding: 0.55rem 0.6rem 0.55rem 1rem;
+    }
   }
 
   .nav__logo {

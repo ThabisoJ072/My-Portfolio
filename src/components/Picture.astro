@@ -14,14 +14,15 @@ interface Props {
   loading?: "eager" | "lazy";
   fetchpriority?: "high" | "auto";
   class?: string;
+  style?: string;
 }
 
-const { src, alt, widths, width, height, sizes, loading = "lazy", fetchpriority, class: className } = Astro.props;
+const { src, alt, widths, width, height, sizes, loading = "lazy", fetchpriority, class: className, style } = Astro.props;
 const srcset = (ext: string) =>
   [...widths.filter((w) => w < width).map((w) => `${src}@${w}.${ext} ${w}w`), `${src}.${ext} ${width}w`].join(", ");
 ---
 
-<picture class={className}>
+<picture class={className} style={style}>
   <source type="image/avif" srcset={srcset("avif")} sizes={sizes} />
   <img
     src={`${src}.webp`}

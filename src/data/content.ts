@@ -61,6 +61,11 @@ export type Project = {
   tags: string[];
   image?: string;
   imageAlt?: string;
+  /** Pixel size of the full-size screenshot (made by `npm run images`). */
+  imageWidth?: number;
+  imageHeight?: number;
+  /** Which part stays visible when the screenshot is cropped to the frame (CSS object-position). */
+  imagePosition?: string;
   /** The project shown in front when the page loads. */
   start?: boolean;
 };
@@ -79,6 +84,10 @@ export const projects = {
     {
       title: "Tshwane Bus Ticket Purchase System",
       address: "Tshwane Bus Ticket Purchase System",
+      image: "/images/tshwane-bus-service",
+      imageWidth: 1256,
+      imageHeight: 706,
+      imageAlt: "City of Tshwane bus service page: the City of Tshwane logo, a note about the Connector card, and Bus, Connector Card and Tshwane Bus Service buttons",
       caption: "Frontend development during my placement at ICEP.",
       tags: ["Frontend"],
     },
@@ -86,6 +95,8 @@ export const projects = {
       title: "UniSync",
       address: "UniSync, Tshwane University of Technology",
       image: "/images/unisync-landing",
+      imageWidth: 1341,
+      imageHeight: 610,
       imageAlt: 'UniSync landing page: "Welcome to UniSync" with Get started and Learn more buttons over a photo of students',
       caption:
         "The landing page of UniSync, the university attendance system. I worked on the backend (secure login, registration and OTP in the Identity service) and on testing.",
@@ -94,9 +105,24 @@ export const projects = {
     },
     {
       title: "Smart Campus System",
-      address: "Smart Campus System",
+      address: "TUT Smart Campus",
+      image: "/images/smart-campus",
+      imageWidth: 1329,
+      imageHeight: 465,
+      imagePosition: "left center",
+      imageAlt: 'TUT Smart Campus landing page: "One campus. Every system. One sign-in." over a photo of TUT banners among green trees',
       caption: "Backend development, in progress.",
       tags: ["Backend", "In progress"],
+    },
+    {
+      title: "Motsekha Construction",
+      address: "Motsekha Construction",
+      image: "/images/motsekha-construction",
+      imageWidth: 1317,
+      imageHeight: 630,
+      imageAlt: 'Motsekha Construction home page: "Built with precision. Finished with care." beside photos of a finished ceiling and a sliding barn door',
+      caption: "A website for Motsekha Construction, a building and interior finishing company: services, projects and quote requests.",
+      tags: ["Website"],
     },
   ] satisfies Project[],
 };
