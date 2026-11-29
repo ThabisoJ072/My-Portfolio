@@ -33,7 +33,7 @@ import { intro as copy } from "../data/content";
             <span class="lanyard__strap lanyard__strap--left"></span>
             <span class="lanyard__strap lanyard__strap--right"></span>
           </span>
-          <svg class="lanyard__clip" viewBox="0 0 40 72" width="40" height="72" aria-hidden="true">
+          <svg class="lanyard__clip" viewBox="0 0 40 84" width="40" height="84" aria-hidden="true">
             <defs>
               <linearGradient id="lanyard-metal" x1="0" x2="1" y1="0" y2="0">
                 <stop offset="0" stop-color="#a1a1aa" />
@@ -42,18 +42,33 @@ import { intro as copy } from "../data/content";
                 <stop offset="0.7" stop-color="#d4d4d8" />
                 <stop offset="1" stop-color="#8b8b94" />
               </linearGradient>
+              <!-- the part of the clasp in front of the tab, down to the middle of the slot -->
+              <clipPath id="lanyard-front">
+                <rect x="0" y="0" width="40" height="63.25" />
+              </clipPath>
+              <g id="lanyard-clasp">
+                <path d="M20 32C29 32 32 42 30.5 51.5 29 61 24.5 67 19 67 13.5 67 10.5 61.5 11 54 11.5 46 14 38 20 32Z" fill="none" stroke="#71717a" stroke-width="5.4" />
+                <path d="M20 32C29 32 32 42 30.5 51.5 29 61 24.5 67 19 67 13.5 67 10.5 61.5 11 54 11.5 46 14 38 20 32Z" fill="none" stroke="url(#lanyard-metal)" stroke-width="3.6" />
+              </g>
             </defs>
-            <!-- crimp where the two straps are joined -->
-            <rect x="1" y="1" width="38" height="14" rx="3" fill="url(#lanyard-metal)" stroke="#71717a" stroke-width="1" />
-            <path d="M5 6H35M5 10H35" stroke="#a1a1aa" stroke-width="0.8" />
-            <!-- swivel and ring -->
-            <rect x="17" y="15" width="6" height="5" fill="url(#lanyard-metal)" stroke="#71717a" stroke-width="0.8" />
-            <circle cx="20" cy="25.5" r="5.5" fill="none" stroke="#71717a" stroke-width="4.6" />
-            <circle cx="20" cy="25.5" r="5.5" fill="none" stroke="url(#lanyard-metal)" stroke-width="3" />
-            <!-- lobster clasp -->
-            <path d="M20 32C29 32 32 42 30.5 51.5 29 61 24.5 67 19 67 13.5 67 10.5 61.5 11 54 11.5 46 14 38 20 32Z" fill="none" stroke="#71717a" stroke-width="5.4" />
-            <path d="M20 32C29 32 32 42 30.5 51.5 29 61 24.5 67 19 67 13.5 67 10.5 61.5 11 54 11.5 46 14 38 20 32Z" fill="none" stroke="url(#lanyard-metal)" stroke-width="3.6" />
-            <path d="M12.5 47L17 41" stroke="#71717a" stroke-width="1.6" stroke-linecap="round" />
+            <!-- back of the clasp, seen through the slot (darker: it is behind the tab) -->
+            <use href="#lanyard-clasp" class="lanyard__clasp-back" />
+            <!-- the photo's tab, with a punched slot the clasp hooks through -->
+            <path class="lanyard__tab" fill-rule="evenodd" d="M1 77V61Q1 56 6 56H34Q39 56 39 61V77ZM9 60.5H31A2.75 2.75 0 0 1 31 66H9A2.75 2.75 0 0 1 9 60.5Z" />
+            <path class="lanyard__tab-edge" d="M1 73V61Q1 56 6 56H34Q39 56 39 61V73" fill="none" />
+            <path class="lanyard__slot-edge" d="M9 60.5H31A2.75 2.75 0 0 1 31 66H9A2.75 2.75 0 0 1 9 60.5Z" fill="none" />
+            <g class="lanyard__metal" clip-path="url(#lanyard-front)">
+              <!-- crimp where the two straps are joined -->
+              <rect x="1" y="1" width="38" height="14" rx="3" fill="url(#lanyard-metal)" stroke="#71717a" stroke-width="1" />
+              <path d="M5 6H35M5 10H35" stroke="#a1a1aa" stroke-width="0.8" />
+              <!-- swivel and ring -->
+              <rect x="17" y="15" width="6" height="5" fill="url(#lanyard-metal)" stroke="#71717a" stroke-width="0.8" />
+              <circle cx="20" cy="25.5" r="5.5" fill="none" stroke="#71717a" stroke-width="4.6" />
+              <circle cx="20" cy="25.5" r="5.5" fill="none" stroke="url(#lanyard-metal)" stroke-width="3" />
+              <!-- lobster clasp -->
+              <use href="#lanyard-clasp" />
+              <path d="M12.5 47L17 41" stroke="#71717a" stroke-width="1.6" stroke-linecap="round" />
+            </g>
           </svg>
           <div class="intro__photo">
             <Picture
@@ -269,7 +284,7 @@ import { intro as copy } from "../data/content";
     position: relative;
     flex-shrink: 0;
     align-self: center;
-    margin-top: calc(6.12rem * var(--k));
+    margin-top: calc(6.97rem * var(--k));
     transform-origin: 50% calc(var(--thread) * -1);
     /* Swings after the drop, each swing smaller, then glides to rest. */
     animation: intro-swing 4200ms linear 1050ms both;
@@ -286,7 +301,7 @@ import { intro as copy } from "../data/content";
      metal crimp, with a swivel ring and lobster clasp holding the photo. */
   .lanyard {
     position: absolute;
-    bottom: calc(100% + (6.12rem - 1.25rem) * var(--k));
+    bottom: calc(100% + (6.12rem - 0.4rem) * var(--k));
     left: 50%;
     width: 0;
     height: var(--thread);
@@ -322,14 +337,38 @@ import { intro as copy } from "../data/content";
 
   .lanyard__clip {
     position: absolute;
-    top: calc((6.12rem - 0.85rem) * var(--k) * -1);
+    /* y = 72 in the drawing is the top of the photo; the tab overlaps its rim. */
+    top: calc(6.12rem * var(--k) * -1);
     left: 50%;
     z-index: 2;
     width: calc(3.4rem * var(--k));
-    height: calc(6.12rem * var(--k));
+    height: calc(7.14rem * var(--k));
     overflow: visible;
-    filter: drop-shadow(0 3px 4px rgb(24 24 27 / 0.25));
     transform: translateX(-50%);
+  }
+
+  /* Only the metal casts a shadow, so the tab joins the photo's rim seamlessly. */
+  .lanyard__metal {
+    filter: drop-shadow(0 3px 4px rgb(24 24 27 / 0.25));
+  }
+
+  .lanyard__clasp-back {
+    filter: brightness(0.62);
+  }
+
+  .lanyard__tab {
+    fill: var(--paper);
+  }
+
+  .lanyard__tab-edge {
+    stroke: var(--pink-baby);
+    stroke-width: 1.4;
+  }
+
+  /* Rim of the punched slot: a soft inner shadow along its top edge. */
+  .lanyard__slot-edge {
+    stroke: rgb(180 35 94 / 0.28);
+    stroke-width: 0.9;
   }
 
   /* White rim and baby-pink ring, like the About me portrait. */
