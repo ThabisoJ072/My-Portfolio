@@ -6,7 +6,7 @@ Personal portfolio of Thabiso Bosetsi, a software developer and Computer Science
 
 - Projects: UniSync (university attendance management system, featured), Tshwane Bus Ticket Purchase System, Smart Campus System (in progress), Motsekha Construction (company website)
 - Experience: Developer Intern (Work Placement), ICEP, ICT Department, July 2026 – December 2026
-- Skills: Java, C#, Python, JavaScript, ASP.NET Core, REST APIs, microservices, Clean Architecture, CQRS (MediatR), PostgreSQL, SQL, React
+- Skills: Java, C#, Python, JavaScript, TypeScript, ASP.NET Core, Entity Framework Core, FastAPI, Node.js, PostgreSQL, MySQL, HTML, CSS, React, Vite, Git, GitHub, VS Code, NetBeans, Docker, Render, Neon, Figma
 
 ## Links
 
