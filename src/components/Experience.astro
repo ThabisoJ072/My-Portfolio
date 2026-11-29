@@ -14,7 +14,6 @@ const entries = [
     organisation: role.organisation,
     period: role.period,
     summary: role.summary,
-    milestones: role.milestones,
   })),
   ...experience.education.map((entry) => ({
     kind: "education" as const,
@@ -22,7 +21,6 @@ const entries = [
     organisation: entry.organisation,
     period: undefined,
     summary: undefined,
-    milestones: [],
   })),
 ];
 ---
@@ -51,17 +49,6 @@ const entries = [
             <h3 class="h3">{entry.title}</h3>
             <p class="timeline__org">{entry.organisation}</p>
             {entry.summary && <p class="muted timeline__summary">{entry.summary}</p>}
-
-            {entry.milestones.length > 0 && (
-              <ol class="timeline__steps" data-stagger style="--reveal-delay: 250ms">
-                {entry.milestones.map((step) => (
-                  <li class="timeline__step">
-                    <span class="timeline__step-when">{step.period}</span>
-                    <span class="muted">{step.text}</span>
-                  </li>
-                ))}
-              </ol>
-            )}
           </article>
         </li>
       ))}
@@ -187,46 +174,6 @@ const entries = [
   .timeline__summary {
     margin: 0.35rem 0 0;
     max-width: 44rem;
-  }
-
-  /* Milestones inside a role: a small dotted mini-timeline. */
-  .timeline__steps {
-    display: grid;
-    gap: 0.9rem;
-    margin: 0.9rem 0 0;
-    padding: 1rem 0 0;
-    border-top: 1px dashed rgb(244 182 200 / 0.9);
-    list-style: none;
-  }
-
-  .timeline__step {
-    position: relative;
-    display: grid;
-    gap: 0.15rem;
-    padding-left: 1.25rem;
-  }
-
-  .timeline__step::before {
-    position: absolute;
-    top: 0.5rem;
-    left: 0;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--pink-baby);
-    content: "";
-  }
-
-  .timeline__step-when {
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-
-  @media (min-width: 48rem) {
-    .timeline__step {
-      grid-template-columns: 9rem minmax(0, 1fr);
-      gap: 1.25rem;
-    }
   }
 
   /* Wide screens: dates move out to the left of the line. */

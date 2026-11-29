@@ -41,7 +41,7 @@ export const hero = {
   name: "Thabiso Bosetsi",
   role: "Software Developer",
   description:
-    "I'm a software developer and Computer Science student at TUT, where Java has been my main language. I enjoy building complete systems, and I have a soft spot for the side most people never see: the APIs, databases and logins that quietly keep everything running. Right now I'm a developer intern in a Scrum team, working across frontend, backend and testing, and learning something new every week.",
+    "I'm a software developer and Computer Science student at TUT, where Java has been my main language. I enjoy building complete systems, and I have a soft spot for the side most people never see: the APIs and databases that quietly keep everything running. Right now I'm a developer intern in a Scrum team, working on both the frontend and the backend, and learning something new every week.",
   primary: { label: "See what I've built", href: "#projects", icon: "arrow-down" as IconName },
   secondary: { label: "GitHub", href: "https://github.com/ThabisoJ072", icon: "github-logo" as IconName },
   facts: [
@@ -87,7 +87,8 @@ export const projects = {
       imageWidth: 1256,
       imageHeight: 706,
       imageAlt: "City of Tshwane bus service page: the City of Tshwane logo, a note about the Connector card, and Bus, Connector Card and Tshwane Bus Service buttons",
-      caption: "Frontend development on the City of Tshwane bus service pages.",
+      caption:
+        "Bus tickets, minus the queue. This system takes Tshwane bus ticket purchases online, so commuters can buy tickets and top up their cards from anywhere, for themselves or for their loved ones. I worked on the frontend, the part commuters see and use.",
       tags: ["Frontend"],
     },
     {
@@ -98,8 +99,8 @@ export const projects = {
       imageHeight: 610,
       imageAlt: 'UniSync landing page: "Welcome to UniSync" with Get started and Learn more buttons over a photo of students',
       caption:
-        "The landing page of UniSync, the university attendance system. I worked on the backend (secure login, registration and OTP in the Identity service) and on testing.",
-      tags: ["Backend", "Testing", "C#", "ASP.NET Core", "PostgreSQL"],
+        "Attendance in a single tap. Students and lecturers simply tap their NFC student or staff card to check in to class, and if a card reader ever lets them down, a quick QR code scan keeps things moving. I helped build the backend behind it.",
+      tags: ["Backend", "NFC", "QR codes", "C#", "ASP.NET Core", "PostgreSQL"],
       start: true,
     },
     {
@@ -110,8 +111,9 @@ export const projects = {
       imageHeight: 465,
       imagePosition: "left center",
       imageAlt: 'TUT Smart Campus landing page: "One campus. Every system. One sign-in." over a photo of TUT banners among green trees',
-      caption: "Backend development, in progress.",
-      tags: ["Backend", "In progress"],
+      caption:
+        "One sign-in for the whole campus. Smart Campus brings the university's systems together in one place: you log in once and get straight into every system your role allows, UniSync included. It's role-based and session-based, and I worked on the backend.",
+      tags: ["Backend", "Role-based access", "Single sign-in", "In progress"],
     },
     {
       title: "Motsekha Construction",
@@ -120,8 +122,9 @@ export const projects = {
       imageWidth: 1317,
       imageHeight: 630,
       imageAlt: 'Motsekha Construction home page: "Built with precision. Finished with care." beside photos of a finished ceiling and a sliding barn door',
-      caption: "A website for Motsekha Construction, a building and interior finishing company: services, projects and quote requests.",
-      tags: ["Website"],
+      caption:
+        "A home online for a small building and interior finishing company. Customers can browse a gallery of finished work and request a quotation in just a few clicks. I built it for Motsekha Construction as a client project.",
+      tags: ["Website", "Client project", "Quotations", "Work gallery"],
     },
   ] satisfies Project[],
 };
@@ -129,20 +132,14 @@ export const projects = {
 export const experience = {
   eyebrow: "Experience",
   title: "Where I've worked",
-  description:
-    "Six months in a real Scrum team, working in sprints with a Scrum Master across frontend, backend and testing.",
+  description: "The experience behind the projects.",
   roles: [
     {
       role: "Developer Intern (Work Placement)",
       organisation: "ICEP, ICT Department",
       period: "July 2026 – December 2026",
       summary:
-        "My first professional role: a six-month placement where I've moved from frontend work to backend development and testing, mostly in C# and ASP.NET Core.",
-      milestones: [
-        { period: "July 2026", text: "Frontend development on a bus ticket purchasing system for Tshwane." },
-        { period: "Aug – Nov 2026", text: "Backend developer and tester on UniSync, a university attendance management system." },
-        { period: "December 2026", text: "Backend development on a Smart Campus system." },
-      ],
+        "Six months in a Scrum team, working in sprints with a Scrum Master. I started on the frontend and moved into backend development.",
     },
   ],
   // Shown on the timeline after the roles. Add a degree name and years when known.
@@ -154,10 +151,9 @@ export const skills = {
   title: "What I work with",
   description: "My toolbox, grouped by where I use it.",
   groups: [
-    { icon: "code" as IconName, title: "Languages", items: ["Java", "C#", "JavaScript", "SQL"] },
+    { icon: "code" as IconName, title: "Languages", items: ["Java", "C#", "Python", "JavaScript", "SQL"] },
     { icon: "database" as IconName, title: "Backend", items: ["ASP.NET Core", "REST APIs", "PostgreSQL", "Microservices", "Clean Architecture", "CQRS (MediatR)"] },
     { icon: "browser" as IconName, title: "Frontend", items: ["HTML", "CSS", "React", "Vite"] },
-    { icon: "check-square" as IconName, title: "Testing", items: ["Functional testing", "Writing test cases"] },
     { icon: "wrench" as IconName, title: "Tools & practices", items: ["Git", "GitHub", "VS Code", "Render", "Figma", "Scrum / Agile"] },
   ],
   codeCard: {

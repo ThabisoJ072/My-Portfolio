@@ -464,14 +464,17 @@ import { intro as copy } from "../data/content";
       justify-content: space-between;
     }
 
+    /* Room above the photo for the clasp and a good length of the name strap,
+       so it shows below the nav bar even on short laptop screens; the photo
+       shrinks with the screen height to make that room. */
     .intro__swing {
       --k: 1;
       align-self: auto;
-      margin-top: 0;
+      margin-top: 9rem;
     }
 
     .intro__photo {
-      width: min(26rem, 34vw, 60svh);
+      width: min(26rem, 34vw, 100svh - 25rem);
     }
   }
 
